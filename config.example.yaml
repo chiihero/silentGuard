@@ -1,0 +1,50 @@
+# Silent Guard - 配置文件模板
+# 复制此文件为 config.yaml 并根据实际情况修改
+
+# ============================================
+# 数据库配置
+# ============================================
+database:
+  # 数据库连接 URI (格式: mysql+pymysql://用户名:密码@主机:端口/数据库名)
+  uri: "mysql+pymysql://root:password@localhost:3306/silent_guard"
+  
+  # 连接池配置
+  pool_size: 10          # 基础连接池大小
+  max_overflow: 20       # 最大溢出连接数
+  pool_timeout: 30       # 获取连接超时时间 (秒)
+  pool_recycle: 3600     # 连接回收时间 (秒)
+
+# ============================================
+# 扫描器配置
+# ============================================
+scanner:
+  # 监控目录已通过 Web 界面「目录管理」页面配置，存储在数据库 monitored_dirs 表
+  
+  # 并发线程数 (针对 HDD 寻道优化，建议 4-6)
+  max_workers: 4
+  
+  # 哈希计算分块大小 (字节)，默认 4MB
+  # 严禁全量加载大文件，必须分块读取
+  chunk_size: 4194304  # 4 * 1024 * 1024
+  
+  # 批量 UPSERT 大小
+  batch_size: 500
+  
+  # 修改时间容差 (秒)，判断 mtime 是否发生变化
+  mtime_tolerance_sec: 1.5
+  
+  # 增量校验默认限制数量
+  verify_limit: 1000
+
+# ============================================
+# 日志配置
+# ============================================
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # 日志格式
+  format: "%(asctime)s [%(levelname)s] %(message)s"
+  
+  # 日志文件路径
+  file: "silent_guard.log"

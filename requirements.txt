@@ -1,0 +1,15 @@
+# Silent Guard - 文件完整性监测系统
+# 依赖清单
+
+# 核心依赖
+blake3>=1.0.0
+SQLAlchemy>=2.0.0
+pymysql>=1.0.0
+PyYAML>=6.0
+
+# UI 框架
+streamlit>=1.28.0
+pandas>=2.0.0
+
+# 工具库
+python-dotenv>=1.0.0
